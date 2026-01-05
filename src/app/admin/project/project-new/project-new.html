@@ -1,0 +1,49 @@
+    <div class="login-dark" style="background-image: url(&quot;assets/img/backgrounds/form-bg.jpg&quot;);">
+        <!-- asociamos el formulario -->
+        <form [formGroup]="projectForm" method="post" style="background-color: rgba(255,255,255,0.9);">
+            <h2 class="text-center" style="color: #ffa555;font-size: 26px; margin-bottom:20px;">Registrar<br>Proyecto</h2>
+            <!-- asociamos los campos del formulario -->
+            <!-- cambiamos name por formControlName -->
+            <div class="form-group">
+                <input class="form-control" type="text" formControlName="nombre" placeholder="Nombre" autocomplete="off" style="color: rgb(0,0,0);">
+                <!-- incluimos las validaciones de si ha sido tocado y si es inválido con @if -->
+                @if (this.projectForm.get('nombre')?.touched && this.projectForm.get('nombre')?.invalid) {
+                        <small class="form-text text-danger">*el nombre es requerido</small>
+                }
+            </div>
+            <div class="form-group">
+                <input class="form-control" type="number" formControlName="precio" placeholder="Precio" autocomplete="off" style="color: rgb(0,0,0);">
+                @if (this.projectForm.get('precio')?.touched && this.projectForm.get('precio')?.invalid) {
+                        <small class="form-text text-danger">*el precio es requerido</small>
+                }
+            </div>
+            <div class="form-group">
+                <input class="form-control" type="text" formControlName="direccion" placeholder="Direccion" autocomplete="off" style="color: rgb(0,0,0);">
+                @if (this.projectForm.get('direccion')?.touched && this.projectForm.get('direccion')?.invalid) {
+                        <small class="form-text text-danger">*la direccion es requerida</small>
+                }
+            </div>
+            <div class="form-group">
+                <input class="form-control" type="text" formControlName="ubicacion" placeholder="Ubicacion" autocomplete="off" style="color: rgb(0,0,0);">
+                @if (this.projectForm.get('ubicacion')?.touched && this.projectForm.get('ubicacion')?.invalid) {
+                        <small class="form-text text-danger">*la ubicacion es requerida</small>
+                }
+            </div>
+            <div class="form-group">
+                <input class="form-control" type="text" formControlName="imagenNombre" placeholder="Nombre de la imagen" autocomplete="off" style="color: rgb(0,0,0);">
+                @if (this.projectForm.get('imagenNombre')?.touched && this.projectForm.get('imagenNombre')?.invalid) {
+                        <small class="form-text text-danger">*el nombre de la imagen es requerido</small>
+                }
+            </div>            
+            <div class="form-group">
+                <input class="form-control" type="text" formControlName="imagenRuta" placeholder="Ruta de la imagen" autocomplete="off" style="color: rgb(0,0,0);">
+                @if (this.projectForm.get('imagenRuta')?.touched && this.projectForm.get('imagenRuta')?.invalid) {
+                        <small class="form-text text-danger">*la ruta de la imagen es requerida</small>
+                }
+            </div>
+            <div class="form-group text-center">
+                <!-- agregamos el evento clic al boton -->
+                <button (click)="__submit()" class="btn btn-primary" type="submit" style="background-color: #ffa555;font-weight: normal;">Registrar</button>
+            </div>
+        </form>
+    </div>
